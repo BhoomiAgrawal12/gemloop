@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3:4b": {
+          "name": "Qwen3 4B (local)",
+          "tool_call": true
+        }
+      }
+    }
+  },
+  "mcp": {
+    "gemloop": {
+      "type": "local",
+      "command": [
+        "uv",
+        "run",
+        "gemloop-mcp",
+        "--reference",
+        "iJO1366"
+      ],
+      "enabled": true,
+      "timeout": 120000
+    }
+  }
+}
