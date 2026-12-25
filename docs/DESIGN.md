@@ -61,8 +61,9 @@ block 4), and only then closeness of growth. Growth is a poor guide for EGC fixe
 itself inflates it. Blocking a direction that the curated reference keeps open costs +3 - this is
 what stops "make ATP synthase irreversible" from winning.
 
-**Progressive disclosure.** The default MCP surface has 12 tools (about 11.6k characters of
-schema). Analysis, media and visualisation tools appear only after `enable_toolset`, per session.
+**Progressive disclosure.** The default MCP surface has 12 tools (12.4k characters of schema,
+about 3.1k tokens). Analysis, media and visualisation tools appear only after `enable_toolset`, per
+session; with all of them enabled the list is 20 tools and 17.4k characters (about 4.4k tokens).
 
 **Tolerances and solver state.** Every "is there flux" decision uses 1e-6. Cross-checks with memote
 run on a JSON round-trip copy, because a warm-started GLPK basis returns 1e-18 noise that memote's
