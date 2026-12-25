@@ -1,0 +1,26 @@
+# One command for the whole setup:  docker compose up -d
+# Then point an MCP client (OpenCode, Claude Desktop, ...) at http://localhost:8765/mcp
+# Optional local model:              docker compose --profile local-llm up -d
+services:
+  gemloop:
+    build: .
+    image: gemloop:latest
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./models:/data            # put SBML/JSON models here
+      - gemloop-workspace:/workspace
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  gemloop-workspace:
+  ollama:
