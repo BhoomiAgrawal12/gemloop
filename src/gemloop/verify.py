@@ -7,8 +7,20 @@ from .model import TOL
 
 
 class Verifier:
+    # A finding that only weakens into its successor is progress, not a new problem: once the
+    # constrained cycle EGC:X is fixed, a structural cycle masked by disabled reactions can surface.
+    SUCCESSORS = {"EGC:": "EGC-MASKED:"}
+
     def __init__(self, growth_drop_limit: float = 0.5):
         self.growth_drop_limit = growth_drop_limit  # verified fixes may not more than halve the objective
+
+    def downgraded(self, resolved: list[str], introduced: list[str]) -> list[str]:
+        return [
+            new
+            for old_prefix, new_prefix in self.SUCCESSORS.items()
+            for new in introduced
+            if new.startswith(new_prefix) and old_prefix + new.removeprefix(new_prefix) in resolved
+        ]
 
     def compare(self, before: QualityReport, after: QualityReport, notes: list[str] | None = None) -> Verification:
         b = {i.id: i for i in before.issues}
@@ -18,7 +30,10 @@ class Verifier:
         ob, oa = before.objective, after.objective
         ratio = (oa / ob) if (ob and oa is not None and ob > 1e-9) else None
         notes = list(notes or [])
-        severe_new = [i for i in introduced if a[i].severity <= Severity.MAJOR]
+        weakened = self.downgraded(resolved, introduced)
+        if weakened:
+            notes.append(f"downgraded to {weakened}")
+        severe_new = [i for i in introduced if a[i].severity <= Severity.MAJOR and i not in weakened]
         lost_growth = ob is not None and ob > TOL and (oa is None or oa <= TOL)
         # lowering an implausibly high growth rate is the point of that fix, not a regression
         big_drop = ratio is not None and ratio < self.growth_drop_limit and "GROWTH:TOO_HIGH" not in resolved
