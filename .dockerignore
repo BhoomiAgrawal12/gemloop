@@ -1,0 +1,7 @@
+.git
+.venv
+workspace
+bench_out
+examples
+tests
+**/__pycache__
