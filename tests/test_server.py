@@ -15,7 +15,11 @@ def test_tool_surface_and_progressive_disclosure():
             await c.call_tool("load_model", {"source": "textbook", "model_id": "tb"})
             res = await c.call_tool(
                 "apply_patches",
-                {"model_id": "tb", "patches": [{"op": "set_bounds", "reaction_id": "NOPE", "lower_bound": 0, "upper_bound": 1}], "rationale": "x"},
+                {
+                    "model_id": "tb",
+                    "patches": [{"op": "set_bounds", "reaction_id": "NOPE", "lower_bound": 0, "upper_bound": 1}],
+                    "rationale": "x",
+                },
             )
             assert res.data["applied"] is False and "not in model" in res.data["verification"]["notes"][0]
 

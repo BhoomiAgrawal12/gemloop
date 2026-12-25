@@ -1,8 +1,8 @@
 """Command-line entry point.
 
-  gemloop assess MODEL [--cross-check memote,refinegems] [--media M9,LB] [--json]
-  gemloop curate MODEL --reference iJO1366 --out curated/     # apply verified fixes automatically
-  gemloop network MODEL ISSUE_ID --out nets/ [--fmt cyjs]      # Cytoscape export of one issue
+gemloop assess MODEL [--cross-check memote,refinegems] [--media M9,LB] [--json]
+gemloop curate MODEL --reference iJO1366 --out curated/     # apply verified fixes automatically
+gemloop network MODEL ISSUE_ID --out nets/ [--fmt cyjs]      # Cytoscape export of one issue
 """
 
 from __future__ import annotations
