@@ -67,6 +67,8 @@ class BenchmarkRunner:
                 detected if case.defect.kind in ("unlimited_uptake", "strip_annotations") else bool(set(case.defect.targets) & entities)
             )
             cands = FixEngine(ws).propose(MODEL_ID, primary, 3) if primary else []
+            if case.defect.kind == "remove_essential":  # a deleted reaction cannot be an entity; was it proposed back?
+                localized = any(getattr(p, "reaction_id", None) in case.defect.targets for c in cands for p in c.patches)
             first_success = next((k for k, c in enumerate(cands, 1) if self._fix_succeeds(case, corrupted, c)), None)
             row = {
                 "case_id": case.case_id,

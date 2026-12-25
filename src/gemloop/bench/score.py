@@ -31,7 +31,7 @@ class Scorer:
         base_severe = {k for k, v in case.base_issues.items() if Severity[v] <= Severity.MAJOR}
         regressions = sorted(k for k, i in after.items() if i.severity <= Severity.MAJOR and k not in base_severe and k not in target)
         obj = ModelView(final).objective() or 0.0
-        growth_ok = abs(obj - case.base_objective) <= self.growth_tolerance * max(case.base_objective, 1e-9)
+        growth_ok = self.growth_ok(case, obj)
         return {
             "case_id": case.case_id,
             "kind": case.defect.kind,
@@ -48,6 +48,15 @@ class Scorer:
             "exact_restore": self.exact_restore(case, final),
             "success": not unresolved and not regressions and growth_ok,
         }
+
+    # The original medium of a model cannot be recovered from the model alone, so for medium
+    # defects success means plausible growth rather than the base model's exact rate.
+    MEDIUM_DEFECTS = frozenset({"unlimited_uptake"})
+
+    def growth_ok(self, case: Case, objective: float) -> bool:
+        if case.defect.kind in self.MEDIUM_DEFECTS:
+            return 1e-6 < objective <= self.assessor.options.max_growth
+        return abs(objective - case.base_objective) <= self.growth_tolerance * max(case.base_objective, 1e-9)
 
     @staticmethod
     def exact_restore(case: Case, final: cobra.Model) -> bool | None:
