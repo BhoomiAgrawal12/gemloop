@@ -1,0 +1,46 @@
+[project]
+name = "gemloop"
+version = "0.1.0"
+description = "Verified, structured quality feedback for LLM agents curating genome-scale metabolic models (MCP server + skills + benchmark)"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "BhoomiAgrawal12", email = "bhoomiagrawal1212@gmail.com" }
+]
+requires-python = ">=3.12"
+keywords = ["systems-biology", "metabolic-models", "cobrapy", "memote", "mcp", "llm-agents"]
+dependencies = [
+    "cobra>=0.32.1",
+    "fastmcp>=2.10",
+    "httpx>=0.27",
+    "memote>=0.17.0",
+    "pydantic>=2.14.4",
+    "refinegems>=2.0.0",
+]
+
+[project.scripts]
+gemloop = "gemloop.cli:main"
+gemloop-mcp = "gemloop.server:main"
+gemloop-bench = "gemloop.bench.run:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
