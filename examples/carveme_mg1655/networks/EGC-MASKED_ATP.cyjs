@@ -1,0 +1,486 @@
+{
+ "data": {
+  "name": "EGC-MASKED:ATP",
+  "title": "ATP energy-generating cycle is masked only by disabled reactions"
+ },
+ "elements": {
+  "nodes": [
+   {
+    "data": {
+     "id": "ATPS4rpp",
+     "name": "ATP synthase (four protons for one ATP) (periplasm)",
+     "equation": "adp_c + 4.0 h_p + pi_c <=> atp_c + h2o_c + 3.0 h_c",
+     "bounds": "[-1000.0, 1000.0]",
+     "reversible": true,
+     "gpr": "(b3734 and b3732 and b3731 and b3733 and b3735 and b3737 and b3736 and b3738 and b3739) or (b3738 and b3736 and b3737 and b3735 and b3733 and b3731 and b3732 and b3734)",
+     "imbalance": "{}",
+     "label": "ATPS4rpp",
+     "type": "reaction",
+     "cycle_flux": 0.75
+    }
+   },
+   {
+    "data": {
+     "id": "adp_c",
+     "label": "adp_c",
+     "type": "metabolite",
+     "name": "ADP C10H12N5O10P2",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "h_p",
+     "label": "h_p",
+     "type": "metabolite",
+     "name": "H+",
+     "compartment": "p",
+     "currency": true
+    }
+   },
+   {
+    "data": {
+     "id": "pi_c",
+     "label": "pi_c",
+     "type": "metabolite",
+     "name": "Phosphate",
+     "compartment": "c",
+     "currency": true
+    }
+   },
+   {
+    "data": {
+     "id": "atp_c",
+     "label": "atp_c",
+     "type": "metabolite",
+     "name": "ATP C10H12N5O13P3",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "h2o_c",
+     "label": "h2o_c",
+     "type": "metabolite",
+     "name": "H2O H2O",
+     "compartment": "c",
+     "currency": true
+    }
+   },
+   {
+    "data": {
+     "id": "h_c",
+     "label": "h_c",
+     "type": "metabolite",
+     "name": "H+",
+     "compartment": "c",
+     "currency": true
+    }
+   },
+   {
+    "data": {
+     "id": "MDH",
+     "name": "Malate dehydrogenase",
+     "equation": "mal__L_c + nad_c <=> h_c + nadh_c + oaa_c",
+     "bounds": "[-1000.0, 1000.0]",
+     "reversible": true,
+     "gpr": "b3236",
+     "imbalance": "{}",
+     "label": "MDH",
+     "type": "reaction",
+     "cycle_flux": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "mal__L_c",
+     "label": "mal__L_c",
+     "type": "metabolite",
+     "name": "L-Malate",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "nad_c",
+     "label": "nad_c",
+     "type": "metabolite",
+     "name": "Nicotinamide adenine dinucleotide",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "nadh_c",
+     "label": "nadh_c",
+     "type": "metabolite",
+     "name": "Nicotinamide adenine dinucleotide - reduced",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "oaa_c",
+     "label": "oaa_c",
+     "type": "metabolite",
+     "name": "Oxaloacetate",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "MOX",
+     "name": "Malate oxidase",
+     "equation": "mal__L_c + o2_c <=> h2o2_c + oaa_c",
+     "bounds": "[-1000.0, 1000.0]",
+     "reversible": true,
+     "gpr": null,
+     "imbalance": "{}",
+     "label": "MOX",
+     "type": "reaction",
+     "cycle_flux": -1.0
+    }
+   },
+   {
+    "data": {
+     "id": "o2_c",
+     "label": "o2_c",
+     "type": "metabolite",
+     "name": "O2 O2",
+     "compartment": "c",
+     "currency": true
+    }
+   },
+   {
+    "data": {
+     "id": "h2o2_c",
+     "label": "h2o2_c",
+     "type": "metabolite",
+     "name": "Hydrogen peroxide",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "NADH17pp",
+     "name": "NADH dehydrogenase (menaquinone-8 & 3 protons) (periplasm)",
+     "equation": "4.0 h_c + mqn8_c + nadh_c --> 3.0 h_p + mql8_c + nad_c",
+     "bounds": "[0.0, 1000.0]",
+     "reversible": false,
+     "gpr": "b2287 and b2285 and b2283 and b2281 and b2279 and b2277 and b2276 and b2278 and b2280 and b2282 and b2284 and b2286 and b2288",
+     "imbalance": "{}",
+     "label": "NADH17pp",
+     "type": "reaction",
+     "cycle_flux": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "mqn8_c",
+     "label": "mqn8_c",
+     "type": "metabolite",
+     "name": "Menaquinone 8",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "mql8_c",
+     "label": "mql8_c",
+     "type": "metabolite",
+     "name": "Menaquinol 8",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "QMO3",
+     "name": "Quinol monooxygenase (menaquinol 8)",
+     "equation": "mql8_c + 2.0 o2_c --> 2.0 h_c + mqn8_c + 2.0 o2s_c",
+     "bounds": "[0.0, 1000.0]",
+     "reversible": false,
+     "gpr": "b3029",
+     "imbalance": "{}",
+     "label": "QMO3",
+     "type": "reaction",
+     "cycle_flux": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "o2s_c",
+     "label": "o2s_c",
+     "type": "metabolite",
+     "name": "Superoxide anion",
+     "compartment": "c",
+     "currency": false
+    }
+   },
+   {
+    "data": {
+     "id": "SPODM",
+     "name": "Superoxide dismutase",
+     "equation": "2.0 h_c + 2.0 o2s_c --> h2o2_c + o2_c",
+     "bounds": "[0.0, 0.0]",
+     "reversible": false,
+     "gpr": "b3908 or b1656",
+     "imbalance": "{}",
+     "label": "SPODM",
+     "type": "reaction",
+     "cycle_flux": 1.0
+    }
+   }
+  ],
+  "edges": [
+   {
+    "data": {
+     "id": "adp_c->ATPS4rpp",
+     "source": "adp_c",
+     "target": "ATPS4rpp",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "h_p->ATPS4rpp",
+     "source": "h_p",
+     "target": "ATPS4rpp",
+     "stoichiometry": 4.0
+    }
+   },
+   {
+    "data": {
+     "id": "pi_c->ATPS4rpp",
+     "source": "pi_c",
+     "target": "ATPS4rpp",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "ATPS4rpp->atp_c",
+     "source": "ATPS4rpp",
+     "target": "atp_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "ATPS4rpp->h2o_c",
+     "source": "ATPS4rpp",
+     "target": "h2o_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "ATPS4rpp->h_c",
+     "source": "ATPS4rpp",
+     "target": "h_c",
+     "stoichiometry": 3.0
+    }
+   },
+   {
+    "data": {
+     "id": "mal__L_c->MDH",
+     "source": "mal__L_c",
+     "target": "MDH",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "nad_c->MDH",
+     "source": "nad_c",
+     "target": "MDH",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "MDH->h_c",
+     "source": "MDH",
+     "target": "h_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "MDH->nadh_c",
+     "source": "MDH",
+     "target": "nadh_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "MDH->oaa_c",
+     "source": "MDH",
+     "target": "oaa_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "MOX->mal__L_c",
+     "source": "MOX",
+     "target": "mal__L_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "MOX->o2_c",
+     "source": "MOX",
+     "target": "o2_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "h2o2_c->MOX",
+     "source": "h2o2_c",
+     "target": "MOX",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "oaa_c->MOX",
+     "source": "oaa_c",
+     "target": "MOX",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "h_c->NADH17pp",
+     "source": "h_c",
+     "target": "NADH17pp",
+     "stoichiometry": 4.0
+    }
+   },
+   {
+    "data": {
+     "id": "mqn8_c->NADH17pp",
+     "source": "mqn8_c",
+     "target": "NADH17pp",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "nadh_c->NADH17pp",
+     "source": "nadh_c",
+     "target": "NADH17pp",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "NADH17pp->h_p",
+     "source": "NADH17pp",
+     "target": "h_p",
+     "stoichiometry": 3.0
+    }
+   },
+   {
+    "data": {
+     "id": "NADH17pp->mql8_c",
+     "source": "NADH17pp",
+     "target": "mql8_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "NADH17pp->nad_c",
+     "source": "NADH17pp",
+     "target": "nad_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "mql8_c->QMO3",
+     "source": "mql8_c",
+     "target": "QMO3",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "o2_c->QMO3",
+     "source": "o2_c",
+     "target": "QMO3",
+     "stoichiometry": 2.0
+    }
+   },
+   {
+    "data": {
+     "id": "QMO3->h_c",
+     "source": "QMO3",
+     "target": "h_c",
+     "stoichiometry": 2.0
+    }
+   },
+   {
+    "data": {
+     "id": "QMO3->mqn8_c",
+     "source": "QMO3",
+     "target": "mqn8_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "QMO3->o2s_c",
+     "source": "QMO3",
+     "target": "o2s_c",
+     "stoichiometry": 2.0
+    }
+   },
+   {
+    "data": {
+     "id": "h_c->SPODM",
+     "source": "h_c",
+     "target": "SPODM",
+     "stoichiometry": 2.0
+    }
+   },
+   {
+    "data": {
+     "id": "o2s_c->SPODM",
+     "source": "o2s_c",
+     "target": "SPODM",
+     "stoichiometry": 2.0
+    }
+   },
+   {
+    "data": {
+     "id": "SPODM->h2o2_c",
+     "source": "SPODM",
+     "target": "h2o2_c",
+     "stoichiometry": 1.0
+    }
+   },
+   {
+    "data": {
+     "id": "SPODM->o2_c",
+     "source": "SPODM",
+     "target": "o2_c",
+     "stoichiometry": 1.0
+    }
+   }
+  ]
+ }
+}
