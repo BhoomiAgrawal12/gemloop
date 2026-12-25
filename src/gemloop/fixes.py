@@ -8,6 +8,7 @@ from abc import ABC, abstractmethod
 from typing import ClassVar
 
 import cobra
+from cobra.flux_analysis.gapfilling import GapFiller as CobraGapFiller
 
 from .checks.growth import HIGH_UPTAKE, GrowthAnalyzer
 from .checks.media import MediaLibrary
@@ -159,13 +160,27 @@ class FreeLunchFixer(FixProposer):
 class GapFiller(FixProposer):
     categories = (Category.NO_GROWTH,)
 
+    INTEGER_THRESHOLD = 1e-9  # GLPK leaves needed indicators below COBRApy's default 1e-6
+
+    class _Unvalidated(CobraGapFiller):
+        """Every candidate is verified by gemloop's Verifier, so COBRApy's own check is skipped."""
+
+        def validate(self, reactions):
+            return True
+
     def candidates(self, issue):
         if self.ref is None:
             return []
-        from cobra.flux_analysis import gapfill
-
         try:
-            solutions = gapfill(self.model, self.ref, lower_bound=0.05, demand_reactions=False, exchange_reactions=False, iterations=3)
+            filler = self._Unvalidated(
+                self.model,
+                self.ref,
+                lower_bound=0.05,
+                demand_reactions=False,
+                exchange_reactions=False,
+                integer_threshold=self.INTEGER_THRESHOLD,
+            )
+            solutions = filler.fill(iterations=3)
         except Exception as exc:
             log.info("gap-filling failed: %s", exc)
             return []
