@@ -97,7 +97,7 @@ class GrowthAnalyzer:
                 with self.model:
                     for rid in exchanges:
                         ModelView.set_max_uptake(self.model.reactions.get_by_id(rid), medium.get(rid, 0.0))
-                    out[label] = round(self.view.objective() or 0.0, 4)
+                    out[label] = abs(round(self.view.objective() or 0.0, 4))
             if out[name] <= TOL:
                 out[f"{name}: default-medium nutrients absent"] = ", ".join(sorted(default - set(usable))[:15]) or "none"
         return out
