@@ -75,6 +75,7 @@ class CycleFixer(FixProposer):
     """Energy-generating cycles: break the cycle with the smallest directional change."""
 
     categories = (Category.EGC,)
+    REFERENCE_CONFLICT = 3.0
 
     def candidates(self, issue):
         out: list[ProposedAction] = []
@@ -92,11 +93,24 @@ class CycleFixer(FixProposer):
                 )
                 if a
             ]
-            out += self._direction_options(self.model.reactions.get_by_id(rid), flux)
+            out += [self._weigh_against_reference(a) for a in self._direction_options(self.model.reactions.get_by_id(rid), flux)]
         return out
 
     def _proton_coupled(self, rid: str) -> bool:
         return sum(1 for m in self.model.reactions.get_by_id(rid).metabolites if ModelView.base_id(m) == "h") >= 2
+
+    def _weigh_against_reference(self, action: ProposedAction) -> ProposedAction:
+        """Blocking a direction the curated reference keeps open is unlikely to be the real error."""
+        patch = action.patches[0]
+        rr = self.reference_reaction(patch.reaction_id)
+        if rr is None:
+            return action
+        blocks_forward = rr.upper_bound > 0 and patch.upper_bound <= 0
+        blocks_backward = rr.lower_bound < 0 and patch.lower_bound >= 0
+        if blocks_forward or blocks_backward:
+            action.cost += self.REFERENCE_CONFLICT
+            action.rationale += f" Note: {self.ref_name} allows this direction ({list(rr.bounds)})."
+        return action
 
     @staticmethod
     def _direction_options(r: cobra.Reaction, flux: float) -> list[ProposedAction]:
@@ -321,4 +335,4 @@ class FixEngine:
     def _rank(self, c: ProposedAction, issue: Issue) -> tuple:
         v = c.verification
         growth_dev = abs(1 - v.growth_ratio) if v.growth_ratio is not None else 0.5
-        return (issue.id not in v.resolved, self.VERDICT_RANK[v.verdict], len(v.introduced), -len(v.resolved), round(growth_dev, 2), c.cost)
+        return (issue.id not in v.resolved, self.VERDICT_RANK[v.verdict], len(v.introduced), -len(v.resolved), c.cost, round(growth_dev, 2))
