@@ -46,7 +46,7 @@ jobs:
       - run: docker build -t gemloop:ci .
       - name: MCP server answers an initialize request over HTTP
         run: |
-          docker run -d --name g -p 8765:8765 gemloop:ci
+          docker run -d --name gemloop-ci -p 8765:8765 gemloop:ci
           body='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}'
           for i in $(seq 1 60); do
             if curl -s -m 5 -X POST http://localhost:8765/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d "$body" | grep -q serverInfo; then
@@ -54,5 +54,5 @@ jobs:
             fi
             sleep 3
           done
-          docker logs g | tail -30
+          docker logs gemloop-ci | tail -30
           exit 1
